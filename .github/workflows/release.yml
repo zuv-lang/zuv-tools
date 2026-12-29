@@ -129,10 +129,10 @@ jobs:
             binary: zuv-lsp
             asset_name: zuv-lsp-linux-x64.tar.gz
 
-          - os: macos-latest
-            target: macos-arm64
-            binary: zuv-lsp
-            asset_name: zuv-lsp-macos-arm64.tar.gz
+          # - os: macos-latest
+          #   target: macos-arm64
+          #   binary: zuv-lsp
+          #   asset_name: zuv-lsp-macos-arm64.tar.gz
 
     steps:
       - name: Checkout source
