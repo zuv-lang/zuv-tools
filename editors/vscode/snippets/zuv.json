@@ -1,21 +1,37 @@
 {
-  "Function Declaration": {
+  "Function Declaration (Parenthesis-Free)": {
     "prefix": "fn",
     "body": [
       "${1:functionName} ${2:args} {",
       "\t${0}",
       "}"
     ],
-    "description": "Declare a new Zuv function"
+    "description": "Declare a parenthesis-free Zuv function"
   },
-  "Main Function": {
-    "prefix": "main",
+  "Typed Function (Parenthesized)": {
+    "prefix": "fnt",
     "body": [
-      "main {",
-      "\t${0}",
+      "${1:functionName}(${2:a: num}): ${3:num} {",
+      "\t-> ${0}",
       "}"
     ],
-    "description": "Zuv entry point function"
+    "description": "Declare a typed parenthesized function using ':' return type"
+  },
+  "Typed Function (Parenthesis-Free)": {
+    "prefix": "fnpf",
+    "body": [
+      "${1:functionName} ${2:a: num} :: ${3:num} {",
+      "\t-> ${0}",
+      "}"
+    ],
+    "description": "Declare a typed parenthesis-free function using '::' return type"
+  },
+  "Arrow Function": {
+    "prefix": "arrow",
+    "body": [
+      "${1:functionName} ${2:x} => ${0}"
+    ],
+    "description": "Declare a concise arrow function"
   },
   "If Statement": {
     "prefix": "if",
@@ -37,6 +53,15 @@
     ],
     "description": "If-else statement"
   },
+  "Else-If Branch": {
+    "prefix": "elif",
+    "body": [
+      "els if ${1:condition} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Else-if branch"
+  },
   "While Loop": {
     "prefix": "wh",
     "body": [
@@ -46,33 +71,126 @@
     ],
     "description": "While loop"
   },
-  "Match Statement": {
-    "prefix": "mch",
+  "For Loop (C-style)": {
+    "prefix": "fr",
     "body": [
-      "mch ${1:target} {",
-      "\tok ${2:val} => ${3},",
-      "\terr ${4:e} => ${0}",
-      "}"
-    ],
-    "description": "Match result statement"
-  },
-  "Object Declaration": {
-    "prefix": "obj",
-    "body": [
-      "${1:objName} = {",
-      "\t${2:key}: ${3:value}${0}",
-      "}"
-    ],
-    "description": "Create a new object"
-  },
-  "Async Task": {
-    "prefix": "asc",
-    "body": [
-      "asc {",
+      "fr ${1:i} = 0; ${1:i} < ${2:n}; ${1:i}++ {",
       "\t${0}",
       "}"
     ],
-    "description": "Asynchronous block"
+    "description": "C-style for loop"
+  },
+  "For-Of Loop": {
+    "prefix": "frof",
+    "body": [
+      "fr ${1:item} of ${2:items} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Iterate values in an array with 'fr ... of'"
+  },
+  "For-In Loop": {
+    "prefix": "frin",
+    "body": [
+      "fr ${1:key}, ${2:val} in ${3:record} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Iterate keys/entries with 'fr ... in'"
+  },
+  "Switch / Pattern Match": {
+    "prefix": "sw",
+    "body": [
+      "sw ${1:target} {",
+      "\t${2:pattern} => ${3}",
+      "\t_ => ${0}",
+      "}"
+    ],
+    "description": "Pattern matching switch statement/expression"
+  },
+  "Try-Catch-Finally": {
+    "prefix": "try",
+    "body": [
+      "try {",
+      "\t${1}",
+      "} cth ${2:ex} {",
+      "\t${3}",
+      "} fin {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Structured exception handling with try / cth / fin"
+  },
+  "Object Type Declaration": {
+    "prefix": "obj",
+    "body": [
+      "obj ${1:TypeName} {",
+      "\t${2:field}: ${3:str}${0}",
+      "}"
+    ],
+    "description": "Declare an object type"
+  },
+  "Enum Declaration": {
+    "prefix": "enum",
+    "body": [
+      "enum ${1:Status} {",
+      "\t${2:Pending},",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Declare an enum"
+  },
+  "Async Function": {
+    "prefix": "asc",
+    "body": [
+      "asc ${1:taskName} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Asynchronous multi-threaded function"
+  },
+  "Async Single-Threaded Function": {
+    "prefix": "ascst",
+    "body": [
+      "ascST ${1:taskName} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Single-threaded asynchronous function"
+  },
+  "New Promise": {
+    "prefix": "prm",
+    "body": [
+      "new Prm res, rej => {",
+      "\t${0:res value}",
+      "}"
+    ],
+    "description": "Create a first-class Prm promise"
+  },
+  "Extern FFI Declaration": {
+    "prefix": "extern",
+    "body": [
+      "extern \"${1:msvcrt.lib}\" ${2:funcName} ${3:args} :: ${4:num}"
+    ],
+    "description": "Declare a C/FFI external function"
+  },
+  "Macro Declaration": {
+    "prefix": "macro",
+    "body": [
+      "macro ${1:macroName} ${2:param} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Declare a compile-time AST macro"
+  },
+  "Unsafe Block": {
+    "prefix": "unsafe",
+    "body": [
+      "unsafe {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Unsafe raw pointer and memory block"
   },
   "Log Print": {
     "prefix": "lg",
@@ -86,6 +204,13 @@
     "body": [
       "imp ${1:str}${0}"
     ],
-    "description": "Import standard or local module"
+    "description": "Import a standard library module"
+  },
+  "Selective Import": {
+    "prefix": "impfrm",
+    "body": [
+      "imp ${1:Symbol} frm ${2:path}${0}"
+    ],
+    "description": "Selectively import exported symbols from a module"
   }
 }

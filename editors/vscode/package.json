@@ -34,7 +34,38 @@
     "snippets": [{
       "language": "zuv",
       "path": "./snippets/zuv.json"
-    }]
+    }],
+    "semanticTokenModifiers": [
+      {
+        "id": "mutable",
+        "description": "Mutable binding declared explicitly with let (including UPPER_CASE) or borrowed with &let."
+      }
+    ],
+    "semanticTokenScopes": [
+      {
+        "language": "zuv",
+        "scopes": {
+          "namespace": ["support.class.zuv"],
+          "type": ["entity.name.type.zuv"],
+          "struct": ["entity.name.type.zuv"],
+          "enum": ["entity.name.type.zuv"],
+          "enumMember": ["variable.other.enummember.zuv", "variable.other.constant.zuv"],
+          "typeParameter": ["entity.name.type.parameter.zuv"],
+          "function": ["entity.name.function.call.zuv"],
+          "function.declaration": ["entity.name.function.zuv"],
+          "function.defaultLibrary": ["support.function.builtin.zuv"],
+          "method": ["support.function.method.zuv"],
+          "parameter": ["variable.parameter.zuv"],
+          "property": ["variable.other.property.zuv"],
+          "variable.readonly": ["variable.other.constant.zuv"],
+          "variable.mutable": ["variable.other.readwrite.zuv"],
+          "macro": ["entity.name.function.macro.zuv"],
+          "decorator": ["entity.name.tag.decorator.zuv"],
+          "keyword": ["keyword.control.zuv"],
+          "operator": ["keyword.operator.arithmetic.zuv"]
+        }
+      }
+    ]
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
