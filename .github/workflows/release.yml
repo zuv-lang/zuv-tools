@@ -152,7 +152,7 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          cl /std:c++17 /EHsc /I src /Fe:${{ matrix.binary }} src/main.cpp src/LSP.cpp src/Json.cpp src/DocumentStore.cpp src/Lexer.cpp
+          cl /std:c++17 /EHsc /I src /Fe:${{ matrix.binary }} src/main.cpp src/LSP.cpp src/Json.cpp src/DocumentStore.cpp src/Lexer.cpp src/ZuvStdLib.cpp src/SymbolTable.cpp src/ModuleResolver.cpp
 
       # -------------------------
       # Linux
@@ -168,6 +168,9 @@ jobs:
             src/Json.cpp \
             src/DocumentStore.cpp \
             src/Lexer.cpp \
+            src/ZuvStdLib.cpp \
+            src/SymbolTable.cpp \
+            src/ModuleResolver.cpp \
             -o "${{ matrix.binary }}"
 
       # -------------------------
@@ -184,6 +187,9 @@ jobs:
             src/Json.cpp \
             src/DocumentStore.cpp \
             src/Lexer.cpp \
+            src/ZuvStdLib.cpp \
+            src/SymbolTable.cpp \
+            src/ModuleResolver.cpp \
             -o "${{ matrix.binary }}"
 
       # -------------------------
@@ -263,7 +269,7 @@ jobs:
       - name: Build Windows LSP for extension
         shell: pwsh
         run: |
-          cl /std:c++17 /EHsc /I src /Fe:zuv-lsp.exe src/main.cpp src/LSP.cpp src/Json.cpp src/DocumentStore.cpp src/Lexer.cpp
+          cl /std:c++17 /EHsc /I src /Fe:zuv-lsp.exe src/main.cpp src/LSP.cpp src/Json.cpp src/DocumentStore.cpp src/Lexer.cpp src/ZuvStdLib.cpp src/SymbolTable.cpp src/ModuleResolver.cpp
 
       - name: Copy LSP into VS Code extension
         shell: pwsh

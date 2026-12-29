@@ -4,6 +4,8 @@
 #include "DocumentStore.h"
 #include "Json.h"
 #include "Lexer.h"
+#include "ModuleResolver.h"
+#include "SymbolTable.h"
 
 #include <istream>
 #include <ostream>
@@ -18,6 +20,8 @@ public:
 private:
     DocumentStore documents_;
     std::unordered_map<std::string, LexResult> lexCache_;
+    std::unordered_map<std::string, SymbolTable> symbolTables_;
+    ModuleResolver moduleResolver_;
     bool initialized_ = false;
     bool shutdownRequested_ = false;
 
@@ -28,7 +32,7 @@ private:
     static void sendNotification(std::ostream& out, const std::string& method, JsonValue params);
 
     void handleMessage(const JsonValue& message, std::ostream& out, bool& shouldExit, int& exitCode);
-    void handleInitialize(const JsonValue& id, std::ostream& out);
+    void handleInitialize(const JsonValue& id, const JsonValue* params, std::ostream& out);
     void handleHover(const JsonValue& id, const JsonValue* params, std::ostream& out);
     void handleCompletion(const JsonValue& id, const JsonValue* params, std::ostream& out);
     void handleDefinition(const JsonValue& id, const JsonValue* params, std::ostream& out);

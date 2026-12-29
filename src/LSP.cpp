@@ -189,8 +189,29 @@ void LSP::sendNotification(std::ostream& out, const std::string& method, JsonVal
     sendMessage(out, notification);
 }
 
-void LSP::handleInitialize(const JsonValue& id, std::ostream& out) {
+void LSP::handleInitialize(const JsonValue& id, const JsonValue* params, std::ostream& out) {
     initialized_ = true;
+
+    std::vector<std::string> roots;
+    if (params && params->isObject()) {
+        const JsonValue* folders = params->get("workspaceFolders");
+        if (folders && folders->isArray()) {
+            for (const JsonValue& folder : folders->asArray()) {
+                const std::string uri = folder.getString("uri");
+                if (!uri.empty()) roots.push_back(uri);
+            }
+        }
+        if (roots.empty()) {
+            const std::string rootUri = params->getString("rootUri");
+            if (!rootUri.empty()) {
+                roots.push_back(rootUri);
+            } else {
+                const std::string rootPath = params->getString("rootPath");
+                if (!rootPath.empty()) roots.push_back(rootPath);
+            }
+        }
+    }
+    moduleResolver_.setWorkspaceRoots(roots);
 
     JsonValue sync = JsonValue::makeObject();
     sync.set("openClose", JsonValue::makeBool(true));
@@ -317,6 +338,8 @@ void LSP::handleDidClose(const JsonValue* params, std::ostream& out) {
 
     documents_.close(uri);
     lexCache_.erase(uri);
+    symbolTables_.erase(uri);
+    moduleResolver_.invalidateUri(uri);
 
     // Clear published diagnostics for closed documents.
     JsonValue clearParams = JsonValue::makeObject();
@@ -363,6 +386,8 @@ void LSP::analyzeAndPublish(const std::string& uri, std::ostream& out) {
         diags.pushBack(std::move(item));
     }
 
+    symbolTables_[uri] = SymbolExtractor::extractFromTokens(uri, lexed.tokens);
+    moduleResolver_.invalidateUri(uri);
     lexCache_[uri] = std::move(lexed);
 
     JsonValue params = JsonValue::makeObject();
@@ -416,7 +441,7 @@ void LSP::handleMessage(const JsonValue& message, std::ostream& out, bool& shoul
 
     // Requests (have id)
     if (method == "initialize") {
-        handleInitialize(*id, out);
+        handleInitialize(*id, params, out);
         return;
     }
     if (!initialized_) {
