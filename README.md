@@ -34,7 +34,7 @@ macOS:   /Users/<user>/zuv/bin
 From the `zuv-tools` directory:
 
 ```bash
-clang++ -std=c++17 -Isrc -o zuv-lsp src/main.cpp src/LSP.cpp
+clang++ -std=c++17 -Isrc -o zuv-lsp src/main.cpp src/LSP.cpp src/Json.cpp src/DocumentStore.cpp src/Lexer.cpp
 ```
 
 ## Build VS Code Extension

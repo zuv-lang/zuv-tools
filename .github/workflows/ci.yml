@@ -21,7 +21,7 @@ jobs:
 
       - name: Build language server
         shell: pwsh
-        run: cl /std:c++17 /EHsc /I src /Fe:zuv-lsp.exe src/main.cpp src/LSP.cpp
+        run: cl /std:c++17 /EHsc /I src /Fe:zuv-lsp.exe src/main.cpp src/LSP.cpp src/Json.cpp src/DocumentStore.cpp src/Lexer.cpp
 
       - name: Smoke-test language server
         shell: pwsh
