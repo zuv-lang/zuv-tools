@@ -263,24 +263,6 @@ jobs:
         with:
           ref: ${{ needs.determine-version.outputs.target_commit }}
 
-      - name: Set up MSVC
-        uses: ilammy/msvc-dev-cmd@v1
-
-      - name: Build Windows LSP for extension
-        shell: pwsh
-        run: |
-          cl /std:c++17 /EHsc /I src /Fe:zuv-lsp.exe src/main.cpp src/LSP.cpp src/Json.cpp src/DocumentStore.cpp src/Lexer.cpp src/ZuvStdLib.cpp src/SymbolTable.cpp src/ModuleResolver.cpp
-
-      - name: Copy LSP into VS Code extension
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force `
-            -Path editors/vscode/server | Out-Null
-
-          Copy-Item `
-            "zuv-lsp.exe" `
-            "editors/vscode/server/zuv-lsp.exe"
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -296,7 +278,7 @@ jobs:
         working-directory: editors/vscode
         run: npx vsce package
 
-      - name: Verify packaged language server
+      - name: Verify VSIX package
         shell: pwsh
         working-directory: editors/vscode
         run: |
@@ -308,8 +290,8 @@ jobs:
 
           $contents = tar -tf $vsix.FullName
 
-          if (-not ($contents | Select-String -Quiet 'extension/server/zuv-lsp\.exe')) {
-            throw "The VSIX does not include extension/server/zuv-lsp.exe."
+          if ($contents | Select-String -Quiet 'extension/(server|scripts)/') {
+            throw "The VSIX should not include extension/server/ or extension/scripts/."
           }
 
       - name: Upload VS Code extension
